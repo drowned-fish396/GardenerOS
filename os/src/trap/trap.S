@@ -97,7 +97,7 @@ __restore:
 
     # case2: back to U after handling trap
 
-    mv sp, a0
+    # mv sp, a0
 
     # now sp->kernel stack(after allocated), sscratch->user stack
 

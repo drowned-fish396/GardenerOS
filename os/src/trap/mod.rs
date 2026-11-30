@@ -45,7 +45,7 @@ use riscv::register::{
 
 use crate::syscall::syscall;
 
-use crate::batch::run_next_app;
+//use crate::batch::run_next_app;
 
 
 
@@ -73,7 +73,7 @@ pub fn trap_handler(cx: &mut TrapContext) -> &mut TrapContext {
 
             println!("[kernel] PageFault in application, core dumped.");
 
-            run_next_app();
+           // run_next_app();
 
         }
 
@@ -81,7 +81,7 @@ pub fn trap_handler(cx: &mut TrapContext) -> &mut TrapContext {
 
             println!("[kernel] IllegalInstruction in application, core dumped.");
 
-            run_next_app();
+           // run_next_app();
 
         }
 
