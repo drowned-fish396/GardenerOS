@@ -22,6 +22,12 @@ const SBI_SHUTDOWN: usize = 8;
 
 #[inline(always)]
 
+pub fn set_timer(timer: usize) {
+
+    sbi_call(SBI_SET_TIMER, timer, 0, 0);
+
+}
+
 fn sbi_call(which: usize, arg0: usize, arg1: usize, arg2: usize) -> usize {
 
     let mut ret;
