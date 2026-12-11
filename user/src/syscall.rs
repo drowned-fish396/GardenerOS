@@ -1,6 +1,6 @@
 use core::arch::asm;
 
-
+const SYSCALL_GET_TIME: usize = 169;
 
 const SYSCALL_WRITE: usize = 64;
 
@@ -35,6 +35,11 @@ fn syscall(id: usize, args: [usize; 3]) -> isize {
 }
 
 
+pub fn sys_get_time() -> isize {
+
+    syscall(SYSCALL_GET_TIME, [0, 0, 0])
+
+}
 
 pub fn sys_write(fd: usize, buffer: &[u8]) -> isize {
 
