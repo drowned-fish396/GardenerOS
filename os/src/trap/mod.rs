@@ -1,6 +1,7 @@
 use core::arch::global_asm;
 
 
+pub use context::TrapContext;
 
 global_asm!(include_str!("trap.S"));
 
@@ -23,7 +24,7 @@ mod context;
 
 use riscv::register::{
 
-    mtvec::TrapMode,
+   mtvec::TrapMode,
 
     stvec,
 
@@ -35,22 +36,37 @@ use riscv::register::{
 
         Exception,
 
+        Interrupt,
+
     },
 
     stval,
 
+    sie,
+
 };
 
+use crate::task::{
 
+    exit_current_and_run_next,
+
+    suspend_current_and_run_next,
+
+};
+
+use crate::timer::set_next_trigger;
 
 use crate::syscall::syscall;
 
 //use crate::batch::run_next_app;
 
+pub fn enable_timer_interrupt() {
 
+    unsafe { sie::set_stimer(); }
+
+}
 
 #[unsafe(no_mangle)]
-
 pub fn trap_handler(cx: &mut TrapContext) -> &mut TrapContext {
 
     let scause = scause::read();
@@ -71,9 +87,9 @@ pub fn trap_handler(cx: &mut TrapContext) -> &mut TrapContext {
 
         Trap::Exception(Exception::StorePageFault) => {
 
-            println!("[kernel] PageFault in application, core dumped.");
+            println!("[kernel] PageFault in application, bad addr = {:#x}, bad instruction = {:#x}, core dumped.", stval, cx.sepc);
 
-           // run_next_app();
+            exit_current_and_run_next();
 
         }
 
@@ -81,7 +97,15 @@ pub fn trap_handler(cx: &mut TrapContext) -> &mut TrapContext {
 
             println!("[kernel] IllegalInstruction in application, core dumped.");
 
-           // run_next_app();
+            exit_current_and_run_next();
+
+        }
+
+        Trap::Interrupt(Interrupt::SupervisorTimer) => {
+
+            set_next_trigger();
+
+            suspend_current_and_run_next();
 
         }
 
@@ -98,5 +122,3 @@ pub fn trap_handler(cx: &mut TrapContext) -> &mut TrapContext {
 }
 
 
-
-pub use context::TrapContext;
