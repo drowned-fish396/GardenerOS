@@ -32,6 +32,7 @@ mod task;
 
 mod timer;
 
+mod sync;
 mod mm;
 
 global_asm!(include_str!("entry.asm"));
