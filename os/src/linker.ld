@@ -56,6 +56,7 @@ SECTIONS
 
     .bss : {
 
+        sbss_with_stack = .;
         *(.bss.stack)
 
         sbss = .;
