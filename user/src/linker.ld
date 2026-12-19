@@ -4,7 +4,7 @@ ENTRY(_start)
 
 
 
-BASE_ADDRESS = 0x80400000;
+BASE_ADDRESS = 0x0;
 
 
 
@@ -22,6 +22,8 @@ SECTIONS
 
     }
 
+    . = ALIGN(4K);
+
     .rodata : {
 
         *(.rodata .rodata.*)
@@ -29,6 +31,8 @@ SECTIONS
         *(.srodata .srodata.*)
 
     }
+
+    . = ALIGN(4K);
 
     .data : {
 
